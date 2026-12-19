@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الصحفي المتنقّل | الثانوية الثالثة بالخبر</title>
+<style>
+:root{--p:#0f766e;--p2:#14b8a6;--bg:#f0fdfa;--ok:#16a34a;--bad:#dc2626;--gold:#f59e0b}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",sans-serif;background:linear-gradient(135deg,#ecfeff,#fdf2f8);min-height:100vh;color:#1f2937}
+.wrap{max-width:760px;margin:auto;padding:20px}
+.card{background:#fff;border-radius:22px;box-shadow:0 10px 30px rgba(15,118,110,.12);padding:28px;margin-top:20px}
+header{text-align:center;padding:24px 10px 4px}header h1{margin:0;color:var(--p);font-size:2rem}header p{margin:6px 0;color:#6b7280}
+input{width:100%;padding:14px;border:2px solid #cbd5e1;border-radius:14px;font-size:1.05rem;font-family:inherit}input:focus{outline:none;border-color:var(--p2)}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:14px;padding:14px 26px;font-size:1.05rem;font-weight:700;background:var(--p);color:#fff;transition:.2s}
+button:hover{background:#115e59;transform:translateY(-1px)}button:disabled{opacity:.5;cursor:default;transform:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{background:#ccfbf1;color:var(--p);padding:6px 12px;border-radius:99px;font-size:.85rem;font-weight:700}
+.lvl{color:#be185d;font-weight:700;font-size:.9rem}
+.bar{height:8px;background:#e5e7eb;border-radius:9px;margin:16px 0;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--p2),var(--p));transition:.4s}
+.timer{font-weight:800;font-size:1.2rem;color:var(--p);min-width:60px;text-align:center}.timer.low{color:var(--bad)}
+h2{font-size:1.3rem;line-height:1.9;margin:10px 0 18px}
+.opt{display:block;width:100%;text-align:right;background:#f8fafc;color:#111827;border:2px solid #e2e8f0;margin:10px 0;font-weight:500}
+.opt:hover{background:#f0fdfa;border-color:var(--p2);color:#111827}
+.opt.sel{border-color:var(--p);background:#ccfbf1}
+.center{text-align:center}.score{font-size:3.5rem;font-weight:900;color:var(--p);margin:8px 0}
+.grade{display:inline-block;padding:8px 18px;border-radius:99px;font-weight:800;color:#fff;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stats div{background:#f8fafc;border-radius:14px;padding:12px}.stats b{display:block;font-size:1.5rem}
+.rev{border-right:5px solid;border-radius:12px;background:#f9fafb;padding:12px 14px;margin:10px 0;font-size:.95rem;line-height:1.8}
+.rev.ok{border-color:var(--ok)}.rev.bad{border-color:var(--bad)}.muted{color:#6b7280;font-size:.88rem}
+footer{text-align:center;color:#6b7280;font-size:.85rem;padding:20px}
+@media print{button{display:none}}
+</style></head><body><div class="wrap">
+<header><h1>🎙️ الصحفي المتنقّل</h1><p>مسابقة اللغة العربية — الثانوية الثالثة بالخبر</p></header>
+<div id="app"></div>
+<footer>الثانوية الثالثة بالخبر</footer></div>
+<script>
+const Q=[
+["المستوى الأول","نحو","ورد في خبرنا «إن القراءة متعة». ما ضبط آخر كلمة «القراءة»؟",["القراءةُ — مبتدأ مرفوع","القراءةَ — اسم «إنّ» منصوب","القراءةِ — مجرورة","القراءةْ — ساكنة"],1],
+["المستوى الأول","شعراء","مَن القائل: «الخيلُ والليلُ والبيداءُ تعرفني»؟",["أحمد شوقي","حافظ إبراهيم","المتنبي","أبو القاسم الشابي"],2],
+["المستوى الأول","أدب","مَن مؤلف كتاب «الأيام» الذي روى فيه جانبًا من سيرته؟",["نجيب محفوظ","طه حسين","العقاد","مصطفى المنفلوطي"],1],
+["المستوى الأول","بلاغة","في قولنا «الكلمة الطيبة كالغيث»، ما المشبه به؟",["الكلمة","الطيبة","الكاف","الغيث"],3],
+["المستوى الثاني","نحو","في عنوان الخبر «كُرِّمت المتميزاتُ»، ما إعراب «المتميزات» وما الدليل؟",["فاعل مرفوع لأن الفعل مبني للمعلوم","نائب فاعل مرفوع بالضمة لأن الفعل مبني للمجهول","مفعول به منصوب بالكسرة","مبتدأ مرفوع"],1],
+["المستوى الثاني","شعر","يقول الشابي: «ومن يتهيّب صعود الجبال يعش أبد الدهر بين الحفر». بمَ يوحي صعود الجبال؟",["بحب الطبيعة والرحلات","بالطموح ومشقة السعي إلى المعالي","بالخوف والتردد","بالعزلة عن الناس"],1],
+["المستوى الثاني","أدب","«في أول يوم لي في المدرسة كنت أتشبث بيد أمي…» نصٌّ يروي وقائع من حياة الكاتبة. إلى أي جنس أدبي ينتمي وما القرينة؟",["القصة القصيرة — وجود شخصيات","المقالة — عرض فكرة","السيرة الذاتية — تروي أحداثًا من حياتها بضمير المتكلم","الخاطرة — التعبير عن المشاعر"],2],
+["المستوى الثاني","بلاغة","في «قد تضحكنا الذكرى وتبكينا»، أين الطباق وما أثره؟",["بين «الذكرى» و«تضحكنا» — التوكيد","بين «تُضحك» و«تُبكي» — يبرز تباين المشاعر التي تثيرها الذكرى","بين «قد» و«تبكينا» — التشويق","لا يوجد طباق"],1],
+["المستوى الثالث","نحو ودلالة","«استقبلت المديرةُ المعلمةَ وهي مبتسمة». أيّ صياغة تجعلنا نعرف أن المعلمة هي المبتسمة؟",["استقبلت المديرةُ المعلمةَ وهي مبتسمة","استقبلت المديرةُ المبتسمةُ المعلمةَ","استقبلت المديرةُ المعلمةَ المبتسمةَ","ابتسمت المديرةُ للمعلمة"],2],
+["المستوى الثالث","شعراء","مَن صاحبا لقبي «أمير الشعراء» و«شاعر النيل» على الترتيب؟",["حافظ إبراهيم — أحمد شوقي","أحمد شوقي — حافظ إبراهيم","المتنبي — أحمد شوقي","أحمد شوقي — المتنبي"],1],
+["المستوى الثالث","شعر","يقول المتنبي: «على قدر أهل العزم تأتي العزائم». ما معنى الشطر؟",["العزيمة تأتي بالصدفة","تتناسب عظمة ما يسعى إليه الإنسان مع قوة عزمه","أهل العزم قليلون","العزائم لا تفيد صاحبها"],1],
+["المستوى الثالث","بلاغة","في «ابتسم الصباحُ للمدرسة»، ما الصورة البلاغية وما الصفة الإنسانية المسندة للصباح؟",["تشبيه بليغ — الإشراق","استعارة مكنية فيها تشخيص — الابتسام","كناية — الجمال","طباق — الضحك"],1],
+["المستوى الرابع","كتابة صحفية","افتُتحت مكتبة رقمية في المدرسة. أي عنوان صحفي (ست كلمات أو أقل) يذكر الافتتاح بوضوح؟",["الثانوية الثالثة تفتتح مكتبتها الرقمية","المكتبات مهمة جدًا لكل طالبة في جميع المدارس","القراءة متعة","زيارة إلى المكتبة"],0],
+["المستوى الرابع","نحو","حوّلي «كرّمت المديرةُ الفائزاتِ» إلى المبني للمجهول مع الضبط الصحيح:",["كَرَّمَتِ الفائزاتُ","كُرِّمَتِ الفائزاتِ","كُرِّمَتِ الفائزاتُ","كُرِّمَ الفائزاتَ"],2],
+["المستوى الرابع","بلاغة","«القراءة كالمصباح تضيء لنا طريق المعرفة». ما طرفا التشبيه؟",["المشبه: المصباح — المشبه به: القراءة","المشبه: القراءة — المشبه به: المصباح","المشبه: الطريق — المشبه به: المعرفة","المشبه: القراءة — المشبه به: المعرفة"],1],
+["المستوى الرابع","أدب وإلقاء","أي خاتمة للنشرة تدعو للقراءة وتذكر فائدة محددة وعادة سهلة البدء؟",["القراءة جميلة، اقرؤوا.","تمنحنا القراءة مفردات أدق للتعبير عن أفكارنا، فلنبدأ بخمس صفحات نقرؤها كل يوم.","انتهت النشرة، شكرًا لكم.","الكتب كثيرة في المكتبة."],1]
+];
+const T=30;let name="",i=0,ans=[],times=[],t,left,start;
+const app=document.getElementById("app");
+function home(){app.innerHTML=`<div class="card center"><h2>أهلًا بكِ في المسابقة ✨</h2>
+<p class="muted">${Q.length} سؤالًا في أربعة مستويات • ٣٠ ثانية لكل سؤال • تظهر النتيجة والتفاصيل في النهاية</p>
+<input id="nm" placeholder="اكتبي اسمكِ الثلاثي"><br><br><input id="cl" placeholder="الصف / الشعبة (اختياري)"><br><br>
+<button onclick="go()">ابدئي المسابقة 🚀</button></div>`}
+function go(){name=document.getElementById("nm").value.trim();if(!name){alert("فضلًا اكتبي اسمكِ");return}
+window.cls=document.getElementById("cl").value.trim();i=0;ans=[];times=[];show()}
+function show(){const q=Q[i];left=T;start=Date.now();
+app.innerHTML=`<div class="card"><div class="top"><span class="tag">سؤال ${i+1} من ${Q.length} • ${q[1]}</span><span class="lvl">${q[0]}</span><span class="timer" id="tm">${T}</span></div>
+<div class="bar"><i style="width:${i/Q.length*100}%"></i></div><h2>${q[2]}</h2>
+${q[3].map((o,k)=>`<button class="opt" onclick="pick(${k},this)">${o}</button>`).join("")}
+<div class="center" style="margin-top:14px"><button id="nx" disabled onclick="next()">${i<Q.length-1?"التالي ←":"إنهاء وعرض النتيجة"}</button></div></div>`;
+clearInterval(t);t=setInterval(()=>{left--;const e=document.getElementById("tm");e.textContent=left;if(left<=10)e.classList.add("low");if(left<=0)next()},1000)}
+function pick(k,b){ans[i]=k;document.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");document.getElementById("nx").disabled=false}
+function next(){clearInterval(t);times[i]=Math.min(T,Math.round((Date.now()-start)/1000));if(ans[i]===undefined)ans[i]=null;i++;i<Q.length?show():result()}
+function result(){let c=0;Q.forEach((q,k)=>{if(ans[k]===q[4])c++});const skip=ans.filter(a=>a===null).length,pct=Math.round(c/Q.length*100);
+const g=pct>=90?["ممتاز 🏆","#16a34a"]:pct>=75?["جيد جدًا 🌟","#0d9488"]:pct>=60?["جيد 👍","#f59e0b"]:["تحتاجين إلى مراجعة 📚","#dc2626"];
+const tot=times.reduce((a,b)=>a+b,0);
+const lv={};Q.forEach((q,k)=>{lv[q[0]]=lv[q[0]]||[0,0];lv[q[0]][1]++;if(ans[k]===q[4])lv[q[0]][0]++});
+app.innerHTML=`<div class="card center"><p class="muted">النتيجة النهائية</p><h2 style="margin:0">${name}${cls?" — "+cls:""}</h2>
+<div class="score">${c} / ${Q.length}</div><span class="grade" style="background:${g[1]}">${g[0]} • ${pct}%</span>${pct>70?`<div style="margin:16px 0"><img src="reaction.jpg" style="max-width:100%;width:340px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.2)"><p style="font-weight:800;color:#be185d;font-size:1.2rem">مبروك النجاح! 🎉💖</p></div>`:""}
+<div class="stats"><div><b style="color:var(--ok)">${c}</b>صحيحة</div><div><b style="color:var(--bad)">${Q.length-c-skip}</b>خاطئة</div><div><b>${skip}</b>بلا إجابة</div></div>
+<p class="muted">الوقت الكلي: ${Math.floor(tot/60)} د ${tot%60} ث • ${new Date().toLocaleString("ar-SA")}</p>
+<div class="stats">${Object.entries(lv).map(([k,v])=>`<div style="font-size:.85rem">${k}<b>${v[0]}/${v[1]}</b></div>`).join("")}</div>
+<button onclick="window.print()">🖨️ طباعة / حفظ PDF</button> <button style="background:#be185d" onclick="home()">إعادة المحاولة</button></div>
+<div class="card"><h2>تفاصيل الإجابات</h2>${Q.map((q,k)=>{const ok=ans[k]===q[4];return`<div class="rev ${ok?"ok":"bad"}"><b>${k+1}. ${q[2]}</b><br>
+${ok?"✅":"❌"} إجابتكِ: ${ans[k]===null?"لم تُجب (انتهى الوقت)":q[3][ans[k]]}<br>${ok?"":`✔️ الصحيحة: ${q[3][q[4]]}<br>`}<span class="muted">${q[0]} • ${q[1]} • ${times[k]} ث</span></div>`}).join("")}</div>`;scrollTo(0,0)}
+home();
+</script></body></html>
